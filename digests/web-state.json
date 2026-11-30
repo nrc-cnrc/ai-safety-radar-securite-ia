@@ -528,7 +528,8 @@
     "https://www.anthropic.com/research/claude-black-hole-physics",
     "https://www.anthropic.com/news/ipo-close",
     "https://www.anthropic.com/research/working-with-ai",
-    "https://www.anthropic.com/research/migrating-api-to-rust"
+    "https://www.anthropic.com/research/migrating-api-to-rust",
+    "https://www.anthropic.com/research/server-firmware-vulnerability"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
