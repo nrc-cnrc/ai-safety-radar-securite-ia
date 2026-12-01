@@ -1,0 +1,25 @@
+# Blogs & News (2026-12-01)
+
+## Principales actualités
+
+**[Measuring AI Uplift on a Fixed Research Task](https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/)** — METR
+METR poursuit son programme empirique de mesure des capacités de l'IA, en quantifiant cette fois dans quelle mesure l'assistance de l'IA accélère les chercheurs sur une tâche de recherche contrôlée. Ce type de mesure rigoureuse de l'« uplift » sur une tâche fixe est exactement la méthodologie nécessaire pour ancrer les affirmations abstraites sur « l'IA accélérant la R&D en IA » dans des chiffres concrets et reproductibles — un apport essentiel aussi bien pour la prévision des capacités que pour les cadres d'évaluation des capacités dangereuses.
+
+**[Video models are in-context learners](https://deepmind.google/research/publications/285811/)** — Google DeepMind
+DeepMind rapporte que des modèles génératifs vidéo disponibles sur étagère (Gemini Omni 1.1, Seedance 2.5) présentent un apprentissage en contexte à partir de quelques exemples (few-shot), sans aucune mise à jour des poids ni modification d'architecture — faisant écho à la transition du zero-shot au few-shot qui a marqué l'émergence des LLM en tant que modèles de fondation polyvalents. Cela suggère que les systèmes génératifs multimodaux/vidéo pourraient approcher un seuil de généralité similaire à celui des modèles textuels, avec des implications sur la rapidité à laquelle de nouveaux bonds de capacités (et les risques associés) pourraient émerger dans des modalités actuellement moins scrutées par les évaluateurs de sécurité.
+
+**[OpenAI Shares Perplexity As Measure of Intelligence](https://thezvi.substack.com/p/openai-shares-perplexity-as-measure)** — Zvi Mowshowitz, à propos d'OpenAI/Jakub Pachocki
+Le Chief Scientist d'OpenAI propose la log-perplexité du modèle de base (essentiellement la perte de pré-entraînement) comme mesure centrale et continue de l'intelligence d'un modèle, selon l'analyse de Zvi. Une métrique standardisée, validée par un laboratoire, pour mesurer « à quel point un modèle est intelligent » pourrait transformer la manière dont les seuils de capacités sont définis dans les cadres de gouvernance et les engagements de sécurité (par exemple, des politiques de scaling liées à une intelligence mesurable plutôt qu'à des performances de benchmarks), ce qui en fait un signal notable de la façon dont les laboratoires de pointe souhaitent rendre leurs progrès lisibles pour les observateurs extérieurs.
+
+**[Buy Ahead of an Intelligence Explosion](https://www.lesswrong.com/posts/LPhvHmiTgfZDjxdG4/buy-ahead-of-an-intelligence-explosion)** — LessWrong
+Un billet provocateur soutient qu'une auto-amélioration récursive de l'IA pourrait déclencher une explosion d'intelligence dès 2027, présentant les signaux actuels des marchés comme analogues à la sous-réaction observée en janvier 2020 avant le COVID. Bien que spéculatif et ne constituant pas un résultat de recherche, ce texte reflète un durcissement des croyances en faveur de délais courts dans certains segments de la communauté de l'alignement, et mérite d'être suivi comme baromètre de la perception du risque au sein de la communauté, même si ses recommandations pratiques (stocker des équipements liés au calcul) sont inhabituelles.
+
+**[Forecasting alpha is running out](https://www.lesswrong.com/posts/fkr2n2qGvmRwiqWfk/forecasting-alpha-is-running-out)** — LessWrong
+Cet essai soutient que l'avantage prédictif longtemps détenu par les prévisionnistes de l'IA — fondé sur la prise au sérieux des courbes de scaling des capacités et des arguments liés au désalignement — s'érode à mesure que les résultats sont de plus en plus déterminés par la politique, la géopolitique et l'économie plutôt que par de pures trajectoires techniques. C'est important car cela signale un glissement épistémique plus large que le domaine doit prendre en compte : la prévision technique de l'alignement seule ne suffit plus à prédire « comment l'IA évoluera », ce qui accroît l'importance de l'analyse politique et économique au sein des agendas de recherche en sécurité.
+
+## Notes complémentaires
+
+- **[Import AI 483](https://importai.substack.com/p/import-ai-483-googles-self-healing)** (Jack Clark) traite des datacenters auto-réparateurs de Google, de l'ingénierie électrique autonome, et du rôle de l'IA dans la méthode scientifique — un contexte utile sur les tendances d'autonomie au niveau des infrastructures, qui concernent à la fois l'accélération des capacités et les nouvelles surfaces d'autonomie/contrôle à surveiller.
+- **[Interconnects : talks on post-training & open models](https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post)** (Nathan Lambert) propose un panorama technique du paysage des modèles ouverts et du post-entraînement, pertinent pour comprendre la diffusion des capacités en dehors des laboratoires de pointe et ses implications en matière de gouvernance.
+
+*Aucune mise à jour d'AI Safety Institute ni publication de think-tank sur les politiques publiques ne figurait parmi les sources du jour.*
