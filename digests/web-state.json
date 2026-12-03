@@ -529,7 +529,10 @@
     "https://www.anthropic.com/news/ipo-close",
     "https://www.anthropic.com/research/working-with-ai",
     "https://www.anthropic.com/research/migrating-api-to-rust",
-    "https://www.anthropic.com/research/server-firmware-vulnerability"
+    "https://www.anthropic.com/research/server-firmware-vulnerability",
+    "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "https://www.anthropic.com/research/finding-logic-bugs",
+    "https://www.anthropic.com/research/wellbeing-ai-use"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
