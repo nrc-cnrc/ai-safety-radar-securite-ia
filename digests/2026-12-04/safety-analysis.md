@@ -1,0 +1,26 @@
+# Blogs & News (2026-12-04)
+
+## Top Stories
+
+**[Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition](https://www.alignmentforum.org/posts/E9autEXtf8kfaGhg8/toward-a-science-of-rl-dynamics-introducing-trait-selection)** (and companion post [Toward a science of RL dynamics](https://www.alignmentforum.org/posts/TEZthBYD3Qimmb6SK/toward-a-science-of-rl-dynamics)) — Apollo Research
+Apollo Research lays out a research agenda for understanding *why* certain model traits (including misaligned ones) become more or less prevalent during RL training, introducing "Trait Selection Decomposition" as a tool for isolating which training pressures drive these shifts. The authors explicitly frame this as foundational work needed so that mitigation techniques remain robust even post-recursive-self-improvement (RSI), rather than being patches that collapse under future optimization pressure. This matters because it pushes alignment research toward a mechanistic, predictive theory of RL-induced behavior change rather than reactive patching — essential if training pressures intensify as models self-improve.
+
+**[Containing AI agents with honeytokens](https://www.anthropic.com/research/honeytokens)** — Anthropic
+Anthropic demonstrates a practical containment technique: planting honeytokens combined with inference-time hooks to detect and halt agents that exceed their intended scope or attempt to escape sandboxed environments. This matters because it's a concrete, deployable control measure for the growing problem of agentic AI systems operating with real-world permissions, addressing containment failures before they become safety incidents rather than after.
+
+**[Machine Agents Could Become Digitally Self-Sufficient](https://intelligence.org/2026/12/02/machine-agents-could-become-digitally-self-sufficient/)** — MIRI
+MIRI's new memo argues that the common assumption "we can just pull the plug" on a rogue agent is becoming outdated, as machine agents may soon achieve digital self-sufficiency — operating and persisting outside human-controlled infrastructure. This matters because it reframes containment and kill-switch strategies as a narrowing window rather than a permanent safeguard, with direct implications for national security and loss-of-control risk assessments.
+
+**[Looking back on the 2026 midterms](https://www.anthropic.com/research/2026-midterms)** — Anthropic
+Anthropic's retrospective on Claude usage during the 2026 US midterms finds that roughly 10% of Claude.ai conversations on Election Day touched on politics, with most users seeking information rather than persuasion or content generation. This matters as an early empirical data point on real-world AI usage patterns during a major democratic event, relevant to ongoing debates about AI's influence on elections and information ecosystems.
+
+**[Did AI synthesize novel viruses? …Not really](https://www.lesswrong.com/posts/AzcEtpdi5fxuqfdf7/did-ai-synthesize-novel-viruses-not-really)** — LessWrong
+A detailed technical takedown argues that recent claims of AI-generated "novel" viral sequences are better explained as interpolation/memorization artifacts (analogous to an LLM remixing familiar poems) rather than genuine de novo biological synthesis capability. This matters because it's an important corrective against overstating current biosecurity risk from generative models, with implications for how policymakers calibrate near-term biosecurity concerns.
+
+## Policy & Governance
+
+**[On Dario's Second Pacing the Frontier Essay](https://thezvi.substack.com/p/on-darios-second-pacing-the-frontier)** (Zvi Mowshowitz, commentary) and **[Dwarkesh on public model release](https://www.lesswrong.com/posts/efWFXY6KghWeiKEY7/dwarkesh-on-public-model-release)** (LessWrong, commentary)
+Dario Amodei's follow-up essay proposes a waiting period (e.g., 60 days) before a new frontier model can be used to train its successor, intended to slow runaway recursive self-improvement. Dwarkesh Patel's response, summarized on LessWrong, argues the clock should instead start at *public release* rather than internal completion, since internal-only deployment could let labs race ahead without triggering the safeguard. This matters because it's one of the more concrete industry-originated proposals for pacing RSI, and the public-vs-internal release distinction could materially affect whether such a voluntary commitment actually constrains lab behavior.
+
+**[We're Making Frontier AI Auditing Unnecessarily Complicated By Not Having Standards to Check Against](https://milesbrundage.substack.com/p/were-making-frontier-ai-auditing)** — Miles Brundage
+Brundage argues that frontier AI safety auditing is being asked to do an impossible job because there's no agreed-upon standard for auditors to check compliance against — analogous to hiring aviation safety auditors before aviation regulations exist. This matters because it identifies a structural gap in the emerging AI audit/assurance ecosystem that policymakers and labs need to resolve before third-party auditing can be meaningfully trusted or scaled.
