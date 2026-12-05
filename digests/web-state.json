@@ -534,7 +534,8 @@
     "https://www.anthropic.com/research/finding-logic-bugs",
     "https://www.anthropic.com/research/wellbeing-ai-use",
     "https://www.anthropic.com/research/2026-midterms",
-    "https://www.anthropic.com/research/honeytokens"
+    "https://www.anthropic.com/research/honeytokens",
+    "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
@@ -1027,7 +1028,8 @@
     "https://deepmind.google/research/publications/250558/",
     "https://deepmind.google/research/publications/285811/",
     "https://deepmind.google/research/publications/270151/",
-    "https://deepmind.google/research/publications/279138/"
+    "https://deepmind.google/research/publications/279138/",
+    "https://deepmind.google/research/publications/249748/"
   ],
   "IAPS (Institute for AI Policy & Strategy)": [
     "https://www.iaps.ai/research/ai-decision-support-systems",
