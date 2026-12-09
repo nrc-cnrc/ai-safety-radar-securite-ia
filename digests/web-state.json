@@ -539,7 +539,10 @@
     "https://www.anthropic.com/news/joint-statement-cryptography",
     "https://www.anthropic.com/research/social-science-rct",
     "https://www.anthropic.com/research/working-papers/2026-03",
-    "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+    "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "https://www.anthropic.com/research/multi-agent-governance",
+    "https://www.anthropic.com/research/working-papers/2026-01",
+    "https://www.anthropic.com/research/working-papers/2026-02"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
@@ -653,7 +656,8 @@
     "https://www.apolloresearch.ai/blog/the-first-year-of-apollo-research",
     "https://www.apolloresearch.ai/blog/theories-of-change-for-ai-auditing",
     "https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-ai-monitoring",
-    "https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-scheming-propensities"
+    "https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-scheming-propensities",
+    "https://www.apolloresearch.ai/blog/scheming-assessments"
   ],
   "Epoch AI": [
     "https://epoch.ai/blog/a-compute-based-framework-for-thinking-about-the-future-of-ai",
