@@ -542,7 +542,10 @@
     "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
     "https://www.anthropic.com/research/multi-agent-governance",
     "https://www.anthropic.com/research/working-papers/2026-01",
-    "https://www.anthropic.com/research/working-papers/2026-02"
+    "https://www.anthropic.com/research/working-papers/2026-02",
+    "https://www.anthropic.com/news/risk-report-updates",
+    "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+    "https://www.anthropic.com/research/working-papers/2026-04"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
@@ -1274,6 +1277,7 @@
     "https://palisaderesearch.org/blog/palisade-podcast-matthew-lipka",
     "https://palisaderesearch.org/blog/palisade-podcast-dara-lind",
     "https://palisaderesearch.org/blog/announcing-frominside-ai",
-    "https://palisaderesearch.org/blog/impending-cryptographic-disaster"
+    "https://palisaderesearch.org/blog/impending-cryptographic-disaster",
+    "https://palisaderesearch.org/blog/self-replication-known-issues"
   ]
 }

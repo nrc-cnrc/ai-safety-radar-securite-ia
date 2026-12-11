@@ -1,0 +1,33 @@
+# Community & Tools (2026-12-11)
+
+## Key Discussions
+
+**[Pretraining data can play a large role in misalignment](https://alignment.anthropic.com/2026/pretraining-misalignment/)** ([HN discussion](https://news.ycombinator.com/item?id=50847451), 245 points, 179 comments)
+Anthropic's alignment team presents evidence that misaligned behaviors in models can trace back to properties of the pretraining corpus itself, not just RLHF/fine-tuning choices. The HN thread debates whether this shifts the center of gravity of alignment work "upstream" — toward data curation and filtering pipelines — and whether post-training interventions can ever fully override patterns absorbed during pretraining. **Why it matters:** if misalignment is substantially baked in before any safety training begins, data governance becomes a first-class AI safety intervention, not an afterthought.
+
+**[Updating the alignment and AI R&D risk assessments from our August Risk Report](https://www.anthropic.com/news/risk-report-updates)** ([HN discussion](https://news.ycombinator.com/item?id=50850547), 119 points, 105 comments)
+Anthropic revises its own risk-report conclusions on alignment and AI-R&D-acceleration risk, prompting discussion about how frontier labs self-report and update risk postures over time, and whether external auditors should be validating these updates rather than labs marking their own homework. **Why it matters:** this is a rare public instance of a frontier lab revising its own risk assessment, a useful transparency signal — and a test case for how governance frameworks should treat evolving self-assessments.
+
+**[FEAT: New Decomposition Technique and Scenario](https://github.com/microsoft/PyRIT/pull/4817)** (microsoft/PyRIT)
+Adds an "objective decomposition" red-teaming technique to PyRIT: it splits a refused objective into benign-looking sub-steps, runs each in a fresh conversation, then reassembles and judges the combined answer against the original objective. **Why it matters:** this formalizes a known jailbreak pattern (step-wise decomposition) into a reusable, auditable red-team scenario, making it easier for defenders to test and patch this attack class systematically.
+
+**[Supply-chain checks at the install call (agent-airlock v0.19.0)](https://github.com/sattyamjjain/agent-airlock/releases/tag/v0.19.0)**
+Adds live OSV malware lookups and refusals for non-registry/URL package sources at the moment an agent-driven install or `airlock run` resolves a dependency — closing a gap where malicious packages (e.g., MAL-2026-21078) could land before being added to static snapshot lists. **Why it matters:** as coding agents gain more autonomous package-installation power, real-time supply-chain gating at the point of execution is becoming a necessary safety primitive, not just a CI-time scan.
+
+## Notable GitHub Releases & Tools
+
+- **[skillshield: quoted-command and SG-022/SG-006 detection fixes](https://github.com/skillshield-hq/skillshield/pull/324)** — Closes gaps where unpinned package runners (`npx -y ...`) and `curl | bash` patterns hidden inside quoted shell strings (`bash -c "..."`) evaded SkillShield's scanner, plus a per-release Docker image for CI use. *Why it matters:* agent "skills" and MCP tool manifests are a growing attack surface, and obfuscation-via-quoting is a simple bypass that scanners must close.
+
+- **[NVIDIA-NeMo/Guardrails: ColangParsingError and connection-reuse fixes](https://github.com/NVIDIA-NeMo/Guardrails/pull/2694)** — Routes malformed Colang rail definitions through a typed exception instead of leaking raw `IndexError`/`AssertionError`/lark exceptions, alongside a perf fix restoring LLM connection reuse under load. *Why it matters:* brittle error handling in guardrail configuration layers can silently disable safety rails in production; typed, predictable failures are essential for reliability.
+
+- **[guardana v1.7.0 — `--require-run-digest` grading gate](https://github.com/guardana/guardana/releases/tag/v1.7.0)** — New opt-in flag ensures a recording is only graded when an exact matching exchange digest exists in a saved comparison run, preventing silent grading against mismatched transcripts. *Why it matters:* tightens evaluation integrity for agent-behavior grading pipelines, where mismatched baselines can produce misleading safety scores.
+
+- **[AgentBrakes v1.5.0 — fewer false stops at scale](https://github.com/YouthRealistic/AgentBrakes/releases/tag/v1.5.0)** — Tuned guard rules against a 238,000-call real history, cutting unnecessary stops (550→461) and clarification prompts (2,211→1,221) with no missed detections in the scanned history. *Why it matters:* overly trigger-happy guardrails erode user trust and get disabled; empirically-tuned false-positive reduction is key to keeping safety tooling adopted in practice.
+
+- **[weight-mri v0.3.0 — zero-download static model autopsy](https://github.com/steph4n-gh/weight-mri/releases/tag/v0.3.0)** — Reverse-engineers how a Hugging Face or local checkpoint was modified relative to its base model in 7–19 seconds via HTTP Range requests, without downloading full weights. *Why it matters:* gives auditors and red-teamers a fast way to detect undisclosed fine-tuning/backdoor edits in shared model repositories before deployment.
+
+- **[model-garage v0.2.0 — the surgery harness](https://github.com/Lumi-node/model-garage/releases/tag/v0.2.0)** — Adds tooling to edit LM weights with a baseline, sham controls, and a save-and-reload verification step for each edit. *Why it matters:* rigorous, falsifiable measurement of weight-editing interventions is foundational for trustworthy model-surgery-based alignment techniques (e.g., unlearning, behavior ablation).
+
+- **[from-gradient-to-transformer v3.4.0 — attribution patching validated on GPT-2 small](https://github.com/AlessioBrillo/from-gradient-to-transformer/releases/tag/v3.4.0)** — Pre-registered experiment shows one-pass attribution patching ranks all 144 attention heads nearly identically to exact activation patching (Spearman 0.964) at 2.3% of the compute cost. *Why it matters:* cheaper, validated circuit-attribution methods lower the cost of mechanistic interpretability audits on larger models.
+
+- **[HCMA v0.1.0 — "honest freeze" research preview](https://github.com/charaasky/HCMA/releases/tag/v0.1.0)** — Ships a reproducible, hash-pinned snapshot of an agent-authorization/sandbox architecture alongside a stack of open red-team audit fronts (egress evasion, sandbox escape, auth replay, snapshot rollback, data contamination). *Why it matters:* an unusually transparent example of a project shipping its own unresolved threat model and audit backlog alongside the release, rather than claiming completeness.
