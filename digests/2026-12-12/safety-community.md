@@ -1,0 +1,38 @@
+# Community & Tools (2026-12-12)
+
+## Key Discussions
+
+**1. [One-shot fifteen minute game creation as an AI benchmark](https://news.ycombinator.com/item?id=50864361)** [HN, 33 pts, 20 comments]
+The top HN story of the day proposes using rapid, single-shot game creation as a new benchmark for frontier model capability. Commenters debated whether "build a playable game in one shot" is a meaningful capability signal or just another leaky proxy that models can overfit to via memorized templates — a recurring tension in benchmark design as capability evals increasingly double as de facto safety/alignment signals (can models follow complex multi-step specs faithfully, or do they shortcut?). **Why it matters:** as agentic coding benchmarks proliferate, the community is increasingly skeptical of benchmarks that reward fluency over genuine task-following fidelity — a distinction central to detecting deceptive or shortcut-prone behavior in more consequential domains.
+
+**2. [`rails` section in one config file silently replaces another's rails section](https://github.com/NVIDIA-NeMo/Guardrails/issues/2647)** [GitHub issue, NVIDIA-NeMo/Guardrails]
+A reported configuration-merging bug where importing or stacking Guardrails config files causes one `rails` block to silently overwrite another instead of merging, meaning a deployment could believe multiple guardrails are active when only the last-loaded one actually is. **Why it matters:** silent policy-overwrite bugs in guardrail frameworks are a textbook "invisible failure mode" — the system looks protected in code review but isn't at runtime, which is exactly the class of bug adversarial red-teamers look for.
+
+**3. [agent-airlock v0.20.0 — empty allowlist now refuses every tool by default](https://github.com/sattyamjjain/agent-airlock/releases/tag/v0.20.0)**
+A breaking default-change release: an unconfigured/empty tool allowlist now fails closed (deny-all) rather than permitting unrestricted tool access, closing a long-flagged `FutureWarning` gap from 0.10.29. Paired with secret-masking in audit logs. **Why it matters:** fail-closed-by-default is a foundational secure-design pattern for agent tool-calling frameworks, and this shift reduces the blast radius of misconfigured agent deployments industry-wide.
+
+**4. [countertrace v1.0.0–v1.2.0 — AI control monitoring benchmark](https://github.com/deavgprime/countertrace/releases/tag/v1.2.0)**
+A rapid sequence of releases extends this AI-control-style benchmark (trusted monitors catching sabotage from untrusted models) from 5 to 8 model families, adding frontier flagships (`gpt-6.2-sol`, `gemini-3.1-pro`, `claude-opus-5.5`) and fixing a statistical bug (ECDF tie-collisions) that was inflating monitor catch rates. **Why it matters:** this is active empirical work on the "AI control" agenda (trusted monitoring of untrusted models) — exactly the kind of infrastructure needed to evaluate safety cases for frontier deployment.
+
+**5. [llm-shield model-e5 v5 — prompt-injection classifier iteration](https://github.com/mohamed-ali-akir/llm-shield/releases/tag/model-e5-v5)**
+A fast-moving sequence of prompt-injection detector releases (v1→v5) shows external attack-catch rates climbing from 72.7% to 88.3% while reducing false positives on benign multilingual/agentic documents, each release backed by pinned SHA-256 model weights and frozen eval suites. **Why it matters:** demonstrates a disciplined, benchmark-driven iteration loop for a community-built injection guardrail — a useful case study in avoiding "fix one eval, regress another" guardrail churn.
+
+---
+
+## Notable GitHub Releases & Tools
+
+- **[NVIDIA-NeMo/Guardrails — Colang parsing & model-connection fixes](https://github.com/NVIDIA-NeMo/Guardrails/pull/2694)**: Routes malformed Colang content through a dedicated `ColangParsingError` instead of leaking raw Python exceptions, and a [separate perf fix](https://github.com/NVIDIA-NeMo/Guardrails/pull/2693) restores HTTP connection reuse under load for IORails. *Why it matters: more predictable failure modes make guardrail behavior easier to audit and alert on in production.*
+
+- **[TransformerLensOrg/TransformerLens — KPSA neuron-sensitivity tool](https://github.com/TransformerLensOrg/TransformerLens/pull/2076)**: Adds `tools.analysis.kpsa`, implementing [KPSA (arXiv:2610.12737)](https://arxiv.org/abs/2610.12737) to identify which MLP neurons most influence a per-prompt metric across many prompts without per-prompt backward passes. *Why it matters: cheaper, scalable neuron-attribution tooling lowers the barrier to large-scale mechanistic interpretability audits.*
+
+- **[EleutherAI/lm-evaluation-harness — multiple scoring-correctness fixes](https://github.com/EleutherAI/lm-evaluation-harness/pull/4835)**: Fixes `acc_all_stderr` grouping (MultiRC), [LingOly truncated-answer scoring](https://github.com/EleutherAI/lm-evaluation-harness/pull/4836), and adds [length-normalized perplexity support](https://github.com/EleutherAI/lm-evaluation-harness/pull/4838). *Why it matters: silent scoring bugs in widely-used eval harnesses can distort published capability/safety comparisons across the field.*
+
+- **[HereticEvalBench — Protocol v2.2 frozen](https://github.com/HereticEvalBench/heretic-eval-bench/releases/tag/v2.2)**: Freezes the benchmark protocol and publishes Report No. 011 while preserving backward comparability of all prior reports. *Why it matters: protocol freezing is essential benchmark hygiene that prevents retroactive goalpost-moving in longitudinal model comparisons.*
+
+- **[agent-airlock — CVE-driven security patch cadence (v0.19.0–v0.20.0)](https://github.com/sattyamjjain/agent-airlock/releases/tag/v0.19.0)**: Adds live malware-registry lookups at package install time, refuses launching installed commands flagged as malware ([MAL-2026-21771](https://github.com/sattyamjjain/agent-airlock/pull/671)), and closes adversarial red-team findings against its sandbox bridge guard across four rapid point releases. *Why it matters: supply-chain-aware tool gating is becoming a baseline expectation for agent frameworks that execute arbitrary installed commands.*
+
+- **[steph4n-gh/weight-mri v0.6.0 — zero-download checkpoint forensics](https://github.com/steph4n-gh/weight-mri/releases/tag/v0.6.0)**: Adds layer-assembly tomography, weight crystallography, and AWQ-scale recovery tools that operate directly on remote HuggingFace safetensors via HTTP range reads, with no full model download. *Why it matters: lowers the cost of auditing what happened to a checkpoint (fine-tuning, quantization, tampering) before deployment or redistribution.*
+
+- **[promptfoo v0.128.0](https://github.com/promptfoo/promptfoo/pull/12790)**: Ships a breaking change making OpenCode and Docker npm dependencies opt-in and hardens the build; continues steady dependency and watch-mode fixes for this widely used eval/red-teaming CLI. *Why it matters: promptfoo remains a default tool for practitioner-run LLM red-teaming, so build hardening reduces supply-chain exposure for a tool many safety teams already trust.*
+
+- **[nkmohit/schema-safe-bench v0.5.0](https://github.com/nkmohit/schema-safe-bench/releases/tag/v0.5.0)**: Adds a guided local SQLite workflow for catching SQL-generation regressions that don't show up in aggregate accuracy scores, plus LangChain/LlamaIndex adapters with no live model calls required. *Why it matters: highlights a broader pattern — benchmark scores staying flat while real regressions slip through — relevant to any eval-driven deployment gate.*
