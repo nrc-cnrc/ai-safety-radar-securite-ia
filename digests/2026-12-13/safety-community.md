@@ -1,0 +1,32 @@
+# Community & Tools (2026-12-13)
+
+## Key Discussions
+
+**1. [Seagate has sold out all of next year's HDD supply](https://news.ycombinator.com/item?id=50871734)** [HN, 260 pts, 201 comments]
+Commenters dug into Seagate's margin jump from ~20% to 60% amid a 14-quarter storage shortage, with many tracing demand to AI training/inference datacenter buildouts competing with consumer storage. The thread split between those blaming AI hyperscaler capex and those pointing to broader supply-chain constraints. *Why it matters: compute and storage scarcity is becoming a structural constraint on AI scaling, with downstream effects on who can afford to train/evaluate large models — a governance-relevant bottleneck as much as a hardware story.*
+
+**2. [Ask HN: Has anyone written a complex software system with Claude?](https://news.ycombinator.com/item?id=50876719)** [HN, 36 pts, 64 comments]
+Responses ranged from enthusiastic reports of shipping production systems with heavy agentic assistance to skepticism about silent correctness regressions and maintainability debt once context windows are exceeded. Several commenters flagged the need for strict test harnesses and human review gates — echoed in this week's GitHub activity (see `aider` fixes below) where edge cases in diff/replace logic caused agents to silently corrupt files. *Why it matters: as agentic coding tools get trusted with larger, more autonomous software tasks, the gap between "looks right" and "is verifiably right" is the practical alignment problem developers are hitting first.*
+
+**3. [NVIDIA-NeMo/Guardrails issue tracker](https://github.com/NVIDIA-NeMo/Guardrails/issues/2497) — per-tool rails can only allow/block, not rewrite**
+An open feature request highlights a real gap: guardrails today can block a tool call but can't redact a single sensitive field from a tool *result*, forcing an all-or-nothing block even when partial redaction would suffice. Related bugs ([cancelled checks occupy workers](https://github.com/NVIDIA-NeMo/Guardrails/issues/2637), [tool-call validation misaligned with OpenAI's schema](https://github.com/NVIDIA-NeMo/Guardrails/issues/2268)) show the production friction of deploying guardrail middleware at scale. *Why it matters: these are the concrete engineering gaps between "guardrails as a concept" and guardrails as reliable, low-latency production infrastructure for agentic systems.*
+
+**4. [ferhas/qwen4-abliteration-cvec v1.0 release](https://github.com/ferhas/qwen4-abliteration-cvec/releases/tag/v1.0)**
+A 314KB "control vector" that removes refusal behavior from Qwen4-35B-A3B at inference time, without re-downloading or re-quantizing a 29GB abliterated model. The release explicitly markets itself as a drop-in on/off uncensoring switch compatible with existing GGUF quants. *Why it matters: this lowers the cost of circumventing safety fine-tuning to a single small file, reinforcing that refusal training is a shallow, easily-reversible layer rather than a robust alignment property — a recurring theme for the open-weight-model threat model.*
+
+**5. [deavgprime/countertrace — audit corrections across v1.1.0–v1.3.0](https://github.com/deavgprime/countertrace/releases/tag/v1.3.0)**
+This AI-control/monitoring benchmark (testing whether weak monitors can catch misaligned strong models across 8 model families, 641 live trajectories) underwent several rounds of statistical corrections after an independent audit found tie-breaking artifacts inflating catch rates and bootstrap resampling bugs. The maintainers transparently documented each fix, including walking back an overstated "dense-regime" claim. *Why it matters: it's a rare example of a safety-evaluation project publicly self-correcting statistical overclaims under audit — a model for rigor that benchmark papers in this space often lack.*
+
+## Notable GitHub Releases & Tools
+
+- **[NVIDIA-NeMo/Guardrails — built-in secret_detection rail](https://github.com/NVIDIA-NeMo/Guardrails/pull/2666)**: a zero-dependency rail to detect/redact API keys, tokens, and credentials across inputs, outputs, retrieval chunks, and tool calls/results. *Why it matters: makes a common, high-severity leak vector (secrets in tool outputs) a default-available guardrail rather than something every team re-implements.*
+
+- **[NVIDIA-NeMo/Guardrails — native decision adapters & choice rules](https://github.com/NVIDIA-NeMo/Guardrails/pull/2690)**: extends input/output rails from binary allow/block to multi-class classification with configurable `block_if.choice_in` rules. *Why it matters: enables more nuanced, policy-driven moderation instead of coarse yes/no gating.*
+
+- **[sattyamjjain/agent-airlock v1.0.0 / v1.1.0](https://github.com/sattyamjjain/agent-airlock/releases/tag/v1.0.0)**: first stable release of an agent-sandboxing tool with a semver-locked policy schema (`policy_v1`, `door/v1`), plus a fix for a `CodeSandboxBridgeGuard` CVE ([GHSA-rqr7-c9mm-mjmq](https://github.com/sattyamjjain/agent-airlock/pull/692)) and a `startup_hook_import_owners` setting to catch SDK-shadowing supply-chain attacks. *Why it matters: a maturing, actively-patched open-source control plane for sandboxing untrusted agent tool calls, now with a stability guarantee for downstream adopters.*
+
+- **[faheemgurkani/mcp-security-gateway-hashchain-audit v0.4.3](https://github.com/faheemgurkani/mcp-security-gateway-hashchain-audit/releases/tag/v0.4.3)**: adds signed C2SP checkpoints sent to an off-host witness, closing a tail-truncation attack where a compromised host could delete trailing audit-log entries undetected. *Why it matters: tamper-evident audit logging for MCP tool-call gateways is foundational infrastructure for any agent-deployment accountability story.*
+
+- **[TransformerLensOrg/TransformerLens — KPSA tool](https://github.com/TransformerLensOrg/TransformerLens/pull/2076)**: implements KPSA ([arXiv:2610.12737](https://arxiv.org/abs/2610.12737)), finding which MLP neurons a per-prompt metric depends on most across many prompts without a backward pass per prompt. *Why it matters: a more scalable attribution method lowers the cost of mechanistic interpretability audits on larger prompt sets.*
+
+- **[allenai/reward-bench v0.1.5](https://github.com/allenai/reward-bench/releases/tag/v0.1.5)**: the maintainers formally moved the project into maintenance m
