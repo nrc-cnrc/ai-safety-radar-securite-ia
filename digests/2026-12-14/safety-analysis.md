@@ -1,0 +1,19 @@
+# Blogs & News (2026-12-14)
+
+## Top Stories
+
+**1. [Risk Rises For Anthropic's Model 7](https://www.lesswrong.com/posts/3LcxnbcCbktgqypHd/risk-rises-for-anthropic-s-model-7)** (also covered by [Zvi Mowshowitz](https://thezvi.substack.com/p/risk-rises-for-anthropics-model-7))
+Anthropic has trained an internal model, "Model 7," that its own risk report flags as crossing into a new tier of concern — specifically around high-stakes misalignment and the potential for automated AI R&D. Alignment lead Evan Hubinger reportedly urged staff to read the full risk report, which functions as an unusually candid model card. Commentary highlights a sharp jump in "non-CoT" (non-chain-of-thought) capability as a particularly notable and under-discussed development. **This matters because it's a rare case of a frontier lab publicly signaling rising internal alarm about a model's misalignment and R&D-automation potential, a bellwether for how close labs believe we are to systems that could self-improve or evade oversight.**
+
+**2. [Astra 6.3: The System Card](https://thezvi.substack.com/p/astra-63-the-system-card)**
+OpenAI released a system card for its newest model upgrade, Astra 6.3, prompting detailed independent analysis from Zvi Mowshowitz on capability jumps and safety evaluations. **This matters because system cards remain one of the few standardized windows into frontier capability and safety testing, and this release lands squarely alongside Anthropic's own escalating risk disclosures — suggesting the two leading labs are converging on more capable, more scrutinized systems simultaneously.**
+
+**3. [Let's not abandon the hope of alignment moonshots](https://www.lesswrong.com/posts/9vjnWhEmw46FJgdog/let-s-not-abandon-the-hope-of-alignment-moonshots)**
+A LessWrong contributor pushes back against the emerging community consensus that "ambitious" or principled technical alignment research is too unlikely to succeed and should be deprioritized in favor of governance and pause-oriented efforts. The author stresses they still support prioritizing a pause but argues foundational research shouldn't be written off. **This matters because it captures a live strategic debate within the alignment research community over resource allocation between moonshot technical bets and near-term governance levers, at a moment when frontier labs (per Model 7 and Astra 6.3) appear to be accelerating.**
+
+**4. [Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models' regulatory uncertainty](https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek)**
+Nathan Lambert surveys a wave of new open-weight releases — DeepSeek, Qwen 4, Kimi K3.1 Pro, Inkling-Small, and Amazon's Ergo — noting that open-model development continues unabated even as regulatory uncertainty around open weights grows. **This matters because the open-weight frontier is advancing in parallel with closed frontier labs' safety escalations, raising the stakes for governance frameworks that currently struggle to address openly distributed, hard-to-monitor capable models.**
+
+## Policy & Governance
+
+**[The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China](https://cset.georgetown.edu/article/the-one-millisecond-test-designed-to-keep-nvidia-ai-chips-out-of-china/)** — CSET's Jacob Feldgoise was featured in a *Wall Street Journal* piece examining congressional efforts to develop chip-tracking technology that could detect and prevent smuggling of advanced Nvidia AI chips into China. **This matters because hardware-level export control enforcement remains one of the few concrete governance levers for compute-based AI risk mitigation, and its technical feasibility directly shapes how effective U.S. chip export policy can be in practice.**
