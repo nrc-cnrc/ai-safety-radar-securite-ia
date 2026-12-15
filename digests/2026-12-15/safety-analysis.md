@@ -1,0 +1,23 @@
+# Blogs & News (2026-12-15)
+
+## Top Stories
+
+**[Anthropic Economic Index: "Undercurrents" report](https://www.anthropic.com/research/economic-index-december-2026-report)** and **[monthly data release](https://www.anthropic.com/research/economic-index-data-release-december-2026)**
+Anthropic has moved its Economic Index to a monthly cadence, with data now extending through October 2026. The new "Undercurrents" report finds that labor productivity is growing faster in industries more exposed to AI (though AI isn't necessarily the sole cause), and that while aggregate unemployment and wage data show no visible AI effect yet, workers' career plans and day-to-day job tasks are already shifting. This matters because it's one of the few rigorous, longitudinal datasets tracking real-world AI labor impacts, giving policymakers an empirical anchor for debates about automation and job displacement that are usually driven by speculation.
+
+**[Astra 6.3: The System Card](https://thezvi.substack.com/p/astra-63-the-system-card)** and **[Almost Everybody Likes Astra 6.3](https://thezvi.substack.com/p/almost-everybody-likes-astra-63)** (Zvi Mowshowitz)
+OpenAI's latest model release, Astra 6.3, comes with a system card that Zvi dissects in detail, alongside a separate post surveying the broadly positive reception the model has received. Zvi frames this as a signal that OpenAI's competitive and reputational position has stabilized after a turbulent stretch. This matters because system cards remain the primary public window into frontier model risk evaluations, and community reception shapes norms around what safety disclosure is considered "good enough."
+
+**[Basic properties of distillation seem under-researched in AI safety](https://www.lesswrong.com/posts/3ookadcvsjDFvo5rb/basic-properties-of-distillation-seem-under-researched-in-ai)** (LessWrong)
+The post argues that distillation — now a core part of frontier training pipelines — is poorly understood from a safety and alignment perspective despite heavy capabilities-focused investment, and calls for dedicated research into its basic properties (e.g., what gets preserved or lost when compressing a model's behavior). This matters because distillation increasingly mediates how capabilities and potentially misaligned behaviors propagate from large teacher models to smaller deployed ones, making it a blind spot with real deployment-scale implications.
+
+**[Latest open artifacts (#26)](https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek)** and **[Can you trust Hugging Face downloads as a metric of success?](https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads)** (Interconnects, Nathan Lambert)
+Lambert surveys a wave of new open releases — DeepSeek, Thinking Machines, Qwen 4, Kimi K3.1 Pro, and new entrants like Inkling-Small and Amazon's Ergo — occurring "amid open-models' regulatory uncertainty," while a companion piece questions whether download counts on Hugging Face are a reliable signal of real-world adoption. This matters because the open-weight ecosystem is accelerating in both scale and geopolitical complexity even as measurement of its actual usage and risk remains surprisingly weak, complicating governance efforts aimed at open models.
+
+## Policy & Governance
+
+**[The One-Millisecond Test Designed to Keep Nvidia AI Chips Out of China](https://cset.georgetown.edu/article/the-one-millisecond-test-designed-to-keep-nvidia-ai-chips-out-of-china/)** (Georgetown CSET, via WSJ)
+CSET's Jacob Feldgoise is featured discussing congressional efforts to deploy chip-tracking technology that could detect smuggled Nvidia AI chips in near-real time. This matters because export control enforcement has been the weakest link in US chip restrictions, and technical verification tools like this could materially change the compute-governance landscape underpinning frontier AI access.
+
+**[Same Gig, Different Pay: How Algorithmic Wage Experiments Destabilize Nursing](https://ainowinstitute.org/publications/research/same-gig-different-pay)** (AI Now Institute)
+A first-of-its-kind investigation finds that Clipboard Health, a major gig-nursing platform, uses algorithmic systems to offer different wages to different workers for the same shift at the same facility and time. This matters because it provides concrete evidence of algorithmic wage discrimination in a safety-critical labor market (healthcare), strengthening the case for regulatory scrutiny of opaque AI-driven pay-setting systems beyond the usual gig-economy examples like rideshare.
