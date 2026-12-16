@@ -548,7 +548,9 @@
     "https://www.anthropic.com/research/working-papers/2026-04",
     "https://www.anthropic.com/news/physical-ai",
     "https://www.anthropic.com/research/economic-index-data-release-december-2026",
-    "https://www.anthropic.com/research/economic-index-december-2026-report"
+    "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+    "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
@@ -1196,7 +1198,8 @@
     "https://www.iaps.ai/research/preserve-us-leadership-in-frontier-ai",
     "https://www.iaps.ai/research/build-resilience-against-ai-enabled-threats",
     "https://www.iaps.ai/research/monitor-and-manage-chinas-frontier-ai-risks",
-    "https://www.iaps.ai/research/six-changes-to-make-biss-new-remote-access-rule-more-effective"
+    "https://www.iaps.ai/research/six-changes-to-make-biss-new-remote-access-rule-more-effective",
+    "https://www.iaps.ai/research/a-break-glass-plan-to-halt-and-secure-the-american-ai-frontier"
   ],
   "Conjecture": [
     "https://www.conjecture.dev/research/build-a-simple-game-with-tactics",
