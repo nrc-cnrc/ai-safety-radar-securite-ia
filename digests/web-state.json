@@ -550,7 +550,8 @@
     "https://www.anthropic.com/research/economic-index-data-release-december-2026",
     "https://www.anthropic.com/research/economic-index-december-2026-report",
     "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
-    "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+    "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+    "https://www.anthropic.com/news/model-hardware-standard-arm"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
@@ -1045,7 +1046,8 @@
     "https://deepmind.google/research/publications/285811/",
     "https://deepmind.google/research/publications/270151/",
     "https://deepmind.google/research/publications/279138/",
-    "https://deepmind.google/research/publications/249748/"
+    "https://deepmind.google/research/publications/249748/",
+    "https://deepmind.google/research/publications/275202/"
   ],
   "IAPS (Institute for AI Policy & Strategy)": [
     "https://www.iaps.ai/research/ai-decision-support-systems",
