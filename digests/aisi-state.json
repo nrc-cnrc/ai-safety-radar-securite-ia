@@ -110,9 +110,27 @@
     "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
     "https://www.aisi.gov.uk/research/small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people"
   ],
-  "Canada AI Safety Institute (CAISI)": [],
-  "Japan AI Safety Institute (J-AISI)": [],
-  "Singapore AI Safety Institute": [],
+  "Canada AI Safety Institute (CAISI)": [
+    "https://ised-isde.canada.ca/site/ised/en/technical-guidelines-ai-agent-containment",
+    "https://ised-isde.canada.ca/site/ised/en/international-network-ai-safety-institutes-mission-statement",
+    "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute/research-agenda-risks-synthetic-content",
+    "https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute/memorandum-understanding-between-department-industry-science-and-resources-australia-and-department"
+  ],
+  "Japan AI Safety Institute (J-AISI)": [
+    "https://aisi.go.jp/activity/activity_j-aisi_partnership/",
+    "https://aisi.go.jp/activity/activity_news/261222/",
+    "https://aisi.go.jp/activity/activity_news/261218/",
+    "https://aisi.go.jp/activity/activity_news/261215/",
+    "https://aisi.go.jp/activity/activity_news/261211/",
+    "https://aisi.go.jp/activity/activity_news/261208/",
+    "https://aisi.go.jp/activity/activity_news/261204/",
+    "https://aisi.go.jp/activity/activity_information/261203_2/",
+    "https://aisi.go.jp/activity/activity_information/261203_1/",
+    "https://aisi.go.jp/activity/activity_news/261201/"
+  ],
+  "Singapore AI Safety Institute": [
+    "https://sgaisi.sg/resources/"
+  ],
   "European AI Office": [
     "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_383",
     "https://digital-strategy.ec.europa.eu/en/news/ai-continent-action-plan-delivers-major-milestones",
@@ -388,7 +406,9 @@
     "https://digital-strategy.ec.europa.eu/en/news/commission-australias-esafety-commissioner-and-uks-ofcom-take-stock-cooperation-child-safety-online"
   ],
   "Korea AI Safety Institute": [
-    "https://www.msit.go.kr/eng/newsLetter/list.do?sCode=eng&mPid=2&mId=8"
+    "https://www.msit.go.kr/eng/newsLetter/list.do?sCode=eng&mPid=2&mId=8",
+    "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/144",
+    "https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5/143"
   ],
   "Australian AI Safety Institute": [
     "https://www.industry.gov.au/science-technology-and-innovation/industry-innovation/research-and-development-tax-incentive",
@@ -401,5 +421,17 @@
     "https://www.industry.gov.au/publications/best-practice-automated-evaluation-large-language-models",
     "https://www.industry.gov.au/publications/second-key-update-technical-safeguards-and-risk-management",
     "https://www.industry.gov.au/publications/first-key-update-capabilities-and-risk-implications"
+  ],
+  "France INESIA": [
+    "https://www.sgdsn.gouv.fr/publications/evaluer-detournement-de-lia-des-fins-nrbc-e-premiers-resultats-en-biologie-et-en-0",
+    "https://www.sgdsn.gouv.fr/publications/journee-evaluation-et-securite-de-lia",
+    "https://www.sgdsn.gouv.fr/publications/ou-un-modele-de-langage-place-t-il-la-limite-du-refus",
+    "https://www.sgdsn.gouv.fr/publications/trackllm-comment-detecter-un-changement-de-comportement-dans-un-modele-de-langage",
+    "https://www.sgdsn.gouv.fr/publications/paname-une-bibliotheque-open-source-pour-evaluer-la-confidentialite-des-modeles-dia",
+    "https://www.sgdsn.gouv.fr/publications/evaluation-des-competences-cyber-dagents-ia-bases-sur-des-modeles-frontiere-travers",
+    "https://www.sgdsn.gouv.fr/publications/evaluer-lia-dans-le-domaine-de-la-cybersecurite",
+    "https://www.sgdsn.gouv.fr/publications/prendre-parti-une-methodologie-pour-auditer-lorientation-des-llm-vers-des-recits",
+    "https://www.sgdsn.gouv.fr/publications/what-should-evaluators-prioritise-when-resources-are-limited",
+    "https://www.sgdsn.gouv.fr/publications/international-consensus-and-open-questions-ai-evaluations"
   ]
 }
