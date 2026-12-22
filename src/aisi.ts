@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join } from "path";
 import { loadConfig } from "./config.js";
+import { fetchSitemap } from "./web.js";
 import { daysAgo, formatDate, FRESHNESS_DAYS, isRecent, extractPublishDate } from "./date.js";
 
 export interface AisiItem {
@@ -50,12 +51,21 @@ export async function fetchAisi(): Promise<AisiItem[]> {
       }
 
       // Scrape all configured URLs for links, but only return NEW ones not seen before
-      const scrapeUrls = [site.url, ...(site.urls || [])];
-      const pageUrls: AisiItem[] = [];
+      const scrapeUrls = site.sitemap || site.board ? [] : [site.url, ...(site.urls || [])];
+      const pageUrls: AisiItem[] = site.sitemap
+        ? await sitemapLinks(site.sitemap, site.name, site.link_patterns ?? [])
+        : [];
       for (const scrapeUrl of scrapeUrls) {
-        pageUrls.push(...await scrapePageLinks(scrapeUrl, site.name));
+        pageUrls.push(...await scrapePageLinks(scrapeUrl, site.name, site.link_patterns));
       }
       for (const item of pageUrls) foundUrls.push(item.url);
+
+      if (site.board) {
+        for (const item of await boardArticles(site.board, site.name)) {
+          if (!knownUrls.has(item.url)) items.push(item);
+          foundUrls.push(item.url);
+        }
+      }
 
       // Scraped index links carry no date, so a newly-listed URL can still point
       // to old content. Fetch each new candidate and keep only recent ones.
@@ -126,13 +136,69 @@ async function fetchRss(
   return items;
 }
 
-async function scrapePageLinks(url: string, institute: string): Promise<AisiItem[]> {
+async function sitemapLinks(
+  sitemap: string,
+  institute: string,
+  linkPatterns: string[]
+): Promise<AisiItem[]> {
+  const entries = await fetchSitemap(sitemap, linkPatterns);
+  if (entries.length === 0) console.warn(`[aisi] ${institute}: no links matched in ${sitemap}`);
+  return entries
+    .filter((e) => !e.lastmod || isRecent(e.lastmod, FRESHNESS_DAYS))
+    .map((e) => ({
+      institute,
+      title: e.loc.split("/").filter(Boolean).pop()!.replace(/-/g, " "),
+      url: e.loc,
+      excerpt: "",
+    }));
+}
+
+// Recent posts from the Korea AISI board. Posts open through article.view('144'),
+// which resolves to <board>/144, so there are no hrefs to scrape.
+async function boardArticles(board: string, institute: string): Promise<AisiItem[]> {
+  // The site is intermittently unreachable, so try twice.
+  const request = () =>
+    fetch(board, {
+      headers: { "User-Agent": "AI-Safety-Daily-Brief/1.0" },
+      signal: AbortSignal.timeout(60_000),
+    });
+  const res = await request().catch(request);
+  if (!res.ok) {
+    console.warn(`[aisi] ${institute}: HTTP ${res.status} for ${board}`);
+    return [];
+  }
+  const html = await res.text();
+
+  const posts = [
+    ...html.matchAll(
+      /article\.view\('(\d+)'\)[\s\S]*?class="date">([\d-]+)<[\s\S]*?class="subject[^"]*">([\s\S]*?)<\/strong>/g
+    ),
+  ];
+  if (posts.length === 0) console.warn(`[aisi] ${institute}: no posts matched on ${board}`);
+  return posts
+    .filter(([, , date]) => isRecent(date, FRESHNESS_DAYS))
+    .map(([, id, , title]) => ({
+      institute,
+      title: title.replace(/\s+/g, " ").trim(),
+      url: `${board}/${id}`,
+      excerpt: "",
+    }));
+}
+
+async function scrapePageLinks(
+  url: string,
+  institute: string,
+  linkPatterns?: string[]
+): Promise<AisiItem[]> {
   const items: AisiItem[] = [];
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": "AI-Safety-Daily-Brief/1.0" },
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.warn(`[aisi] ${institute}: HTTP ${res.status} for ${url}`);
+      return [];
+    }
     const html = await res.text();
 
     const linkPattern = /<a\s[^>]*href=["']([^"']+)["'][^>]*>(.*?)<\/a>/gs;
@@ -153,7 +219,7 @@ async function scrapePageLinks(url: string, institute: string): Promise<AisiItem
 
       // Only include links that look like news/blog/publication content
       const lowerHref = href.toLowerCase();
-      const newsPatterns = ["/news", "/blog", "/post", "/research", "/publication", "/update", "/press", "/announce", "/report"];
+      const newsPatterns = linkPatterns ?? ["/news", "/blog", "/post", "/research", "/publication", "/update", "/press", "/announce", "/report"];
       if (!newsPatterns.some((p) => lowerHref.includes(p))) continue;
 
       items.push({ institute, title: text, url: href, excerpt: "" });
@@ -161,7 +227,14 @@ async function scrapePageLinks(url: string, institute: string): Promise<AisiItem
   } catch (e) {
     console.error(`[aisi] Scrape error for ${institute}:`, e);
   }
+  if (items.length === 0) console.warn(`[aisi] ${institute}: no links matched on ${url}`);
   return items.slice(0, 10);
+}
+
+// J-AISI pages carry no date metadata; their URLs end in YYMMDD (e.g. /261222/).
+function dateFromUrl(url: string): string | null {
+  const m = url.match(/^https:\/\/aisi\.go\.jp\/.*\/(\d{2})(\d{2})(\d{2})(?:_\d+)?\/$/);
+  return m ? `20${m[1]}-${m[2]}-${m[3]}` : null;
 }
 
 // Fetch a scraped link's page and decide whether it was published recently.
@@ -173,7 +246,7 @@ async function isRecentArticle(url: string): Promise<boolean> {
     });
     if (!res.ok) return false;
     const html = await res.text();
-    return isRecent(extractPublishDate(html), FRESHNESS_DAYS);
+    return isRecent(extractPublishDate(html) ?? dateFromUrl(url), FRESHNESS_DAYS);
   } catch {
     return false;
   }

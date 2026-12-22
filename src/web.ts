@@ -74,7 +74,7 @@ export async function fetchWebsites(): Promise<WebArticle[]> {
   return articles;
 }
 
-async function fetchSitemap(url: string, includePatterns: string[]): Promise<SitemapEntry[]> {
+export async function fetchSitemap(url: string, includePatterns: string[]): Promise<SitemapEntry[]> {
   const res = await fetch(url, {
     headers: { "User-Agent": "AI-Safety-Daily-Brief/1.0" },
   });
@@ -89,12 +89,13 @@ async function fetchSitemap(url: string, includePatterns: string[]): Promise<Sit
     if (!loc) continue;
     const lastmod = block.match(/<lastmod>(.*?)<\/lastmod>/)?.[1]?.trim();
 
-    // Check if URL matches any include pattern
-    if (includePatterns.some((p) => loc.includes(p))) {
+    // Sitemap-index children are followed whatever their URL looks like
+    // (OpenAI's don't end in .xml) and are never articles themselves.
+    const isSitemap = block.startsWith("<sitemap") || loc.endsWith(".xml");
+    if (!isSitemap && includePatterns.some((p) => loc.includes(p))) {
       entries.push({ loc, lastmod });
     }
-    // Also check for nested sitemaps
-    if (loc.endsWith(".xml")) {
+    if (isSitemap) {
       try {
         const nested = await fetchSitemap(loc, includePatterns);
         entries.push(...nested);

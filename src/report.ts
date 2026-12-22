@@ -32,7 +32,7 @@ function releaseSlot(): void {
 
 export async function generateReport(
   prompt: string,
-  maxTokens = 4096,
+  maxTokens = 8192,
   retries = 3
 ): Promise<string> {
   if (!provider) provider = createProvider();

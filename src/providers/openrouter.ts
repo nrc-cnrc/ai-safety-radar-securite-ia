@@ -23,17 +23,25 @@ export class OpenRouterProvider implements LlmProvider {
     this.model = process.env.LLM_MODEL || "anthropic/claude-sonnet-5";
   }
 
-  async summarize(prompt: string, maxTokens = 4096): Promise<string> {
+  async summarize(prompt: string, maxTokens = 8192): Promise<string> {
     const stream = await this.client.chat.completions.create({
       model: this.model,
       max_tokens: maxTokens,
       messages: [{ role: "user", content: prompt }],
       stream: true,
-    });
+      // OpenRouter extension. Sonnet 5 reasons by default, and reasoning tokens
+      // count against max_tokens, which cut digests off or left them empty.
+      reasoning: { enabled: false },
+    } as OpenAI.Chat.ChatCompletionCreateParamsStreaming);
     let out = "";
+    let finishReason: string | null = null;
     for await (const chunk of stream) {
       out += chunk.choices[0]?.delta?.content ?? "";
+      finishReason = chunk.choices[0]?.finish_reason ?? finishReason;
     }
+    // Throw so generateReport retries and logs, rather than saving a partial report.
+    if (finishReason === "length") throw new Error(`Output hit max_tokens (${maxTokens})`);
+    if (!out.trim()) throw new Error(`Empty response (finish_reason: ${finishReason})`);
     return out;
   }
 }

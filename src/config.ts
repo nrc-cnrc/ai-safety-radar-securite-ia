@@ -21,6 +21,12 @@ export interface AisiWebsite {
   name: string;
   url: string;
   urls?: string[];
+  // URL substrings that mark an article link; overrides the /news, /blog... defaults.
+  link_patterns?: string[];
+  // For sites whose listing page is script-built: read article URLs from here.
+  sitemap?: string;
+  // AISI Korea news board: links are JavaScript calls, dates are in the listing.
+  board?: string;
   rss?: string;
   keywords?: string[];
   tier?: Tier;

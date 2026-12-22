@@ -26,6 +26,18 @@ export function isRecent(dateStr: string | null | undefined, maxDays: number): b
   return t >= Date.now() - maxDays * 24 * 60 * 60 * 1000;
 }
 
+const FRENCH_MONTHS = [
+  "janvier", "février", "mars", "avril", "mai", "juin",
+  "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+];
+
+// SGDSN (INESIA) pages only show a French date under the page type, e.g. "07 décembre 2026".
+function sgdsnDate(html: string): string | null {
+  const m = html.match(/sgdsn-type-name">[^<]*<span[^>]*>(\d{1,2})(?:er)? (\S+) (\d{4})</);
+  const month = m ? FRENCH_MONTHS.indexOf(m[2].toLowerCase()) + 1 : 0;
+  return m && month ? `${m[3]}-${String(month).padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
+}
+
 function metaContent(html: string, key: string): string | null {
   const tag = html.match(
     new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]*>`, "i")
@@ -45,8 +57,15 @@ export function extractPublishDate(html: string): string | null {
     "date",
     "dc.date",
     "dc.date.issued",
+    "dcterms.issued", // Government of Canada pages
+    "dcterms.date",
+    "dcterms.modified",
   ];
   const candidates = [
+    sgdsnDate(html),
+    // OpenAI: a "latest news" strip precedes the article, so its first <time>
+    // is another page's date. The article's own date sits in the hero block.
+    html.match(/data-article-hero-copy-region="meta"[^>]*><p[^>]*>([^<]+)</)?.[1] ?? null,
     ...metaKeys.map((k) => metaContent(html, k)),
     html.match(/"datePublished"\s*:\s*"([^"]+)"/i)?.[1] ?? null,
     html.match(/<time[^>]+datetime=["']([^"']+)["']/i)?.[1] ?? null,

@@ -341,19 +341,35 @@ aisi_websites:
       - https://www.aisi.gov.uk/blog
     tier: 1
   - name: Canada AI Safety Institute (CAISI)
-    url: https://ised-isde.canada.ca/site/artificial-intelligence-safety-institute/en
+    url: https://ised-isde.canada.ca/site/ised/en/canadian-artificial-intelligence-safety-institute
+    link_patterns:
+      - /canadian-artificial-intelligence-safety-institute/
+      - /technical-guidelines
+      - /international-network
     tier: 1
   - name: Japan AI Safety Institute (J-AISI)
-    url: https://aisi-go-jp.translate.goog/activity/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US
+    url: https://aisi.go.jp/activity/
+    link_patterns:
+      - /activity/activity_
+      - /output/output_
     tier: 1
   - name: Singapore AI Safety Institute
-    url: https://www.sgaisi.sg/our-works/
+    url: https://sgaisi.sg/resources/
+    sitemap: https://sgaisi.sg/resources-sitemap1.xml
+    link_patterns:
+      - /resources/
     tier: 1
   - name: European AI Office
     url: https://digital-strategy.ec.europa.eu/en/news
     tier: 1
   - name: Korea AI Safety Institute
-    url: https://www.msit.go.kr/eng/index.do
+    url: https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5
+    board: https://www.aisi.re.kr/kor/article/ATCL75b4fb0a5
+    tier: 1
+  - name: France INESIA
+    url: https://www.sgdsn.gouv.fr/publications?thematiques%5B388%5D=388
+    link_patterns:
+      - /publications/
     tier: 1
   - name: Australian AI Safety Institute
     url: https://www.industry.gov.au/science-technology-and-innovation/technology/artificial-intelligence/ai-safety-institute
