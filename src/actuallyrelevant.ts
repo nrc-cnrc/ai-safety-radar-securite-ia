@@ -1,7 +1,7 @@
 import type { RssItem } from "./rss.js";
 import { daysAgo } from "./date.js";
 
-const API_URL = "https://actually-relevant-api.onrender.com/api/stories";
+const API_URL = "https://api.actuallyrelevant.news/api/stories";
 
 const AI_SAFETY_KEYWORDS = [
   "ai safety", "ai alignment", "ai governance", "ai risk", "ai regulation",
@@ -35,7 +35,7 @@ export async function fetchActuallyRelevant(): Promise<RssItem[]> {
   const since = daysAgo(2);
   let res: Response;
   try {
-    res = await fetch(`${API_URL}?limit=50`);
+    res = await fetch(`${API_URL}?pageSize=100`);
   } catch (e) {
     console.error("ActuallyRelevant fetch failed:", e);
     return [];
