@@ -554,7 +554,11 @@
     "https://www.anthropic.com/news/model-hardware-standard-arm",
     "https://www.anthropic.com/news/expanding-safeguards-ai-research",
     "https://www.anthropic.com/research/progress-on-flashprove",
-    "https://www.anthropic.com/research/working-papers/2026-05"
+    "https://www.anthropic.com/research/working-papers/2026-05",
+    "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "https://www.anthropic.com/news/updating-claudes-constitution",
+    "https://www.anthropic.com/research/ai-changing-ai-research",
+    "https://www.anthropic.com/research/aligning-claude"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/"
