@@ -558,7 +558,9 @@
     "https://www.anthropic.com/news/piloting-a-speed-limit",
     "https://www.anthropic.com/news/updating-claudes-constitution",
     "https://www.anthropic.com/research/ai-changing-ai-research",
-    "https://www.anthropic.com/research/aligning-claude"
+    "https://www.anthropic.com/research/aligning-claude",
+    "https://www.anthropic.com/research/oss-scanner-dec-2026",
+    "https://www.anthropic.com/research/will-claude-discover-dark-matter"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/",
@@ -1943,7 +1945,9 @@
     "https://openai.com/index/amp-beyond-coding/",
     "https://openai.com/index/warp/",
     "https://openai.com/index/v7/",
-    "https://openai.com/index/inworld-ai-DO-NOT-PUBLISH/"
+    "https://openai.com/index/inworld-ai-DO-NOT-PUBLISH/",
+    "https://openai.com/index/chatgpt-financial-services-updates/",
+    "https://openai.com/index/openai-safety-cases-update/"
   ],
   "Apollo Research": [
     "https://www.apolloresearch.ai/blog/a-starter-guide-for-evals/",
@@ -2055,7 +2059,8 @@
     "https://www.apolloresearch.ai/blog/theories-of-change-for-ai-auditing",
     "https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-ai-monitoring",
     "https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-scheming-propensities",
-    "https://www.apolloresearch.ai/blog/scheming-assessments"
+    "https://www.apolloresearch.ai/blog/scheming-assessments",
+    "https://www.apolloresearch.ai/blog/embedded-evaluations-developer-trust"
   ],
   "Epoch AI": [
     "https://epoch.ai/blog/a-compute-based-framework-for-thinking-about-the-future-of-ai",
