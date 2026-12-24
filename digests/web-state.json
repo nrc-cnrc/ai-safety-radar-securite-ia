@@ -560,7 +560,8 @@
     "https://www.anthropic.com/research/ai-changing-ai-research",
     "https://www.anthropic.com/research/aligning-claude",
     "https://www.anthropic.com/research/oss-scanner-dec-2026",
-    "https://www.anthropic.com/research/will-claude-discover-dark-matter"
+    "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+    "https://www.anthropic.com/research/tools-for-a-golden-library"
   ],
   "OpenAI Blog": [
     "https://openai.com/sitemap.xml/research/",
@@ -1947,7 +1948,9 @@
     "https://openai.com/index/v7/",
     "https://openai.com/index/inworld-ai-DO-NOT-PUBLISH/",
     "https://openai.com/index/chatgpt-financial-services-updates/",
-    "https://openai.com/index/openai-safety-cases-update/"
+    "https://openai.com/index/openai-safety-cases-update/",
+    "https://openai.com/index/animating-worlds/",
+    "https://openai.com/index/surprising-agent-behavior-in-eim1/"
   ],
   "Apollo Research": [
     "https://www.apolloresearch.ai/blog/a-starter-guide-for-evals/",
