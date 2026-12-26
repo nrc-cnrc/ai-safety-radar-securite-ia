@@ -1,0 +1,15 @@
+# Blogs & News (2026-12-26)
+
+## Top Stories
+
+**[METR at Anthropic: The Control Report](https://www.lesswrong.com/posts/CrBckAq384ziJ87CH/metr-at-anthropic-the-control-report)** — METR embedded independent evaluators inside Anthropic for over two months (September 28–December 11), with near employee-level access and compute usage that would have cost roughly $100 million at API prices. The resulting reports were released with minimal redaction. METR's Ajeya Cotra called it "the real deal," and commentators like Neel Nanda framed it as Anthropic "retaking the transparency and access lead" among frontier labs. This is significant because it sets a new bar for what credible third-party safety auditing of a frontier lab can look like in practice — rather than relying on self-reported evals, external researchers got sustained, deep access to probe real internal practices and controls.
+
+**[Don't Worry About the Vase coverage of the METR/Anthropic report](https://thezvi.substack.com/p/metr-at-anthropic-the-control-report)** — Zvi Mowshowitz's parallel write-up amplifies and contextualizes the same embedded-evaluator arrangement, underscoring the scale and seriousness of the access granted and explicitly calling on OpenAI and other labs to reciprocate with similar transparency arrangements. This matters because sustained commentary from a high-visibility synthesizer increases pressure on competitor labs to match this transparency standard, potentially shifting industry norms around external oversight.
+
+**[AI #200: Inside the OODA Loop](https://thezvi.substack.com/p/ai-200-inside-the-ooda-loop)** — The 200th installment of Zvi's flagship AI newsletter argues that the pace of AI development and decision-making cycles ("OODA loops" — observe, orient, decide, act) is accelerating beyond what institutions, labs, and regulators can keep up with. This matters because it reflects a growing sentiment among close AI observers that the window for careful, deliberate safety and governance interventions is narrowing as competitive and capability dynamics speed up.
+
+## Policy & Governance
+
+No AISI updates or formal regulatory developments were reported today. The closest relevant item is the METR embedded-evaluator arrangement with Anthropic, covered above, which functions as a quasi-governance development (independent technical oversight) even though it originates from a lab/research-org partnership rather than a government body. One adjacent item of note:
+
+**[Non-political AI safety donation recommendations](https://www.lesswrong.com/posts/actouvW98B3heB3qv/non-political-ai-safety-donation-recommendations)** — A LessWrong contributor who advises on political and 501(c)(4) giving published guidance for AI safety donors who want to avoid politically-tied giving — relevant for non-U.S. citizens, those in sensitive roles, or privacy-conscious donors — focusing on organizations outside frontier labs. This matters because it reflects the increasing professionalization and politicization of AI safety philanthropy, as the funding ecosystem bifurcates into political/advocacy channels versus traditional research-org giving.
